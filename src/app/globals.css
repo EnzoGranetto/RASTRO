@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Tokens do RASTRO.
+ *
+ * As cinco cores das disciplinas ja vivem no banco (`oferta.cor`). O cromo da
+ * interface e deliberadamente neutro para que elas sejam o unico elemento
+ * saturado da tela — a cor aqui e dado, nao decoracao.
+ */
+:root {
+  --papel: #f6f7f5;
+  --superficie: #ffffff;
+  --tinta: #1b1f24;
+  --tinta-fraca: #5c6672;
+  --linha: #dfe3de;
+  --marca: #2b4b7e; /* azul de caneta esferografica */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #14161a;
+    --superficie: #1b1f24;
+    --tinta: #e8eae6;
+    --tinta-fraca: #939da8;
+    --linha: #2b3037;
+    --marca: #7ba3dd;
+  }
+}
+
+body {
+  background-color: var(--papel);
+  color: var(--tinta);
+  /*
+   * Papel quadriculado. E o caderno em que isto seria escrito a mao, e serve
+   * de referencia de alinhamento para a grade da semana.
+   */
+  background-image:
+    linear-gradient(to right, var(--linha) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--linha) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image:
+      linear-gradient(to right, var(--linha) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--linha) 1px, transparent 1px);
+    opacity: 1;
+  }
+}
+
+/* Foco sempre visivel: a interface e operada pelo teclado. */
+:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

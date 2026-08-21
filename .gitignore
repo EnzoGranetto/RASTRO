@@ -38,5 +38,9 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
+# Artefatos gerados pelo `next dev` (Next.js 16), reescritos a cada execucao.
+AGENTS.md
+CLAUDE.md
+
 # NAO ignorar: package-lock.json e /migrations sao versionados de proposito.
 # O lock fixa versoes (ADR-005) e as migrations sao o historico do schema.
