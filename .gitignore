@@ -1,0 +1,42 @@
+# Dependencias
+/node_modules
+.pnp
+.pnp.*
+
+# Build do Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# Banco de dados local (ADR-002: o banco e um arquivo, nunca versionado)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Backups e exportacoes (ADR-007: backup nao mora no repositorio)
+/export-*/
+/backups/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Testes
+/coverage
+/.vitest
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# NAO ignorar: package-lock.json e /migrations sao versionados de proposito.
+# O lock fixa versoes (ADR-005) e as migrations sao o historico do schema.
