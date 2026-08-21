@@ -1,0 +1,1333 @@
+{
+  "id": "46fed579-5900-44f0-bd63-1f7691d4e300",
+  "prevId": "13619e48-9d0d-4044-8629-302da623e0f4",
+  "version": "6",
+  "dialect": "sqlite",
+  "tables": {
+    "aula": {
+      "name": "aula",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ordem": {
+          "name": "ordem",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "hora_inicio": {
+          "name": "hora_inicio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "hora_fim": {
+          "name": "hora_fim",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tema": {
+          "name": "tema",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "corpo_md": {
+          "name": "corpo_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'prevista'"
+        },
+        "motivo_cancel": {
+          "name": "motivo_cancel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "registrada_em": {
+          "name": "registrada_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "aula_unica": {
+          "name": "aula_unica",
+          "columns": [
+            "oferta_id",
+            "data",
+            "ordem"
+          ],
+          "isUnique": true
+        },
+        "aula_data_idx": {
+          "name": "aula_data_idx",
+          "columns": [
+            "\"data\" DESC"
+          ],
+          "isUnique": false
+        },
+        "aula_pendente_idx": {
+          "name": "aula_pendente_idx",
+          "columns": [
+            "data"
+          ],
+          "where": "\"aula\".\"estado\" = 'prevista'",
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "aula_oferta_id_oferta_id_fk": {
+          "name": "aula_oferta_id_oferta_id_fk",
+          "tableFrom": "aula",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "tableTo": "oferta",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "aula_estado_valido": {
+          "name": "aula_estado_valido",
+          "value": "\"aula\".\"estado\" IN ('prevista','rascunho','registrada','cancelada','anterior_ao_rastro')"
+        }
+      }
+    },
+    "definicao_versao": {
+      "name": "definicao_versao",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "neuronio_id": {
+          "name": "neuronio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "texto_md": {
+          "name": "texto_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "semestre_id": {
+          "name": "semestre_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criada_em": {
+          "name": "criada_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "definicao_versao_idx": {
+          "name": "definicao_versao_idx",
+          "columns": [
+            "neuronio_id",
+            "\"criada_em\" DESC"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "definicao_versao_neuronio_id_neuronio_id_fk": {
+          "name": "definicao_versao_neuronio_id_neuronio_id_fk",
+          "tableFrom": "definicao_versao",
+          "columnsFrom": [
+            "neuronio_id"
+          ],
+          "tableTo": "neuronio",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "definicao_versao_semestre_id_semestre_id_fk": {
+          "name": "definicao_versao_semestre_id_semestre_id_fk",
+          "tableFrom": "definicao_versao",
+          "columnsFrom": [
+            "semestre_id"
+          ],
+          "tableTo": "semestre",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "disciplina": {
+      "name": "disciplina",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sigla": {
+          "name": "sigla",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "codigo": {
+          "name": "codigo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "disciplina_nome_unique": {
+          "name": "disciplina_nome_unique",
+          "columns": [
+            "nome"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "evento": {
+      "name": "evento",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "semestre_id": {
+          "name": "semestre_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hora_inicio": {
+          "name": "hora_inicio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "evento_data_idx": {
+          "name": "evento_data_idx",
+          "columns": [
+            "data"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "evento_semestre_id_semestre_id_fk": {
+          "name": "evento_semestre_id_semestre_id_fk",
+          "tableFrom": "evento",
+          "columnsFrom": [
+            "semestre_id"
+          ],
+          "tableTo": "semestre",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "evento_oferta_id_oferta_id_fk": {
+          "name": "evento_oferta_id_oferta_id_fk",
+          "tableFrom": "evento",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "tableTo": "oferta",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "evento_tipo_valido": {
+          "name": "evento_tipo_valido",
+          "value": "\"evento\".\"tipo\" IN ('prova','entrega','feriado','outro')"
+        }
+      }
+    },
+    "horario": {
+      "name": "horario",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dia_semana": {
+          "name": "dia_semana",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hora_inicio": {
+          "name": "hora_inicio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hora_fim": {
+          "name": "hora_fim",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "local": {
+          "name": "local",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "horario_unico": {
+          "name": "horario_unico",
+          "columns": [
+            "oferta_id",
+            "dia_semana",
+            "hora_inicio"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "horario_oferta_id_oferta_id_fk": {
+          "name": "horario_oferta_id_oferta_id_fk",
+          "tableFrom": "horario",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "tableTo": "oferta",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "horario_dia_valido": {
+          "name": "horario_dia_valido",
+          "value": "\"horario\".\"dia_semana\" BETWEEN 1 AND 7"
+        },
+        "horario_intervalo_valido": {
+          "name": "horario_intervalo_valido",
+          "value": "\"horario\".\"hora_fim\" > \"horario\".\"hora_inicio\""
+        }
+      }
+    },
+    "neuronio": {
+      "name": "neuronio",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'conceito'"
+        },
+        "definicao_md": {
+          "name": "definicao_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'semente'"
+        },
+        "origem_manual": {
+          "name": "origem_manual",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "neuronio_nome_unique": {
+          "name": "neuronio_nome_unique",
+          "columns": [
+            "nome"
+          ],
+          "isUnique": true
+        },
+        "neuronio_slug_unique": {
+          "name": "neuronio_slug_unique",
+          "columns": [
+            "slug"
+          ],
+          "isUnique": true
+        },
+        "neuronio_estado_idx": {
+          "name": "neuronio_estado_idx",
+          "columns": [
+            "estado"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "neuronio_tipo_valido": {
+          "name": "neuronio_tipo_valido",
+          "value": "\"neuronio\".\"tipo\" IN ('conceito','tecnica','tecnologia')"
+        },
+        "neuronio_estado_valido": {
+          "name": "neuronio_estado_valido",
+          "value": "\"neuronio\".\"estado\" IN ('semente','ativo','consolidado','dormente')"
+        }
+      }
+    },
+    "neuronio_alias": {
+      "name": "neuronio_alias",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "neuronio_id": {
+          "name": "neuronio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "texto": {
+          "name": "texto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "neuronio_alias_texto_unique": {
+          "name": "neuronio_alias_texto_unique",
+          "columns": [
+            "texto"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "neuronio_alias_neuronio_id_neuronio_id_fk": {
+          "name": "neuronio_alias_neuronio_id_neuronio_id_fk",
+          "tableFrom": "neuronio_alias",
+          "columnsFrom": [
+            "neuronio_id"
+          ],
+          "tableTo": "neuronio",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "nota": {
+      "name": "nota",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "corpo_md": {
+          "name": "corpo_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'aberta'"
+        },
+        "resolvida_em": {
+          "name": "resolvida_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "nota_pendente_idx": {
+          "name": "nota_pendente_idx",
+          "columns": [
+            "tipo",
+            "criado_em"
+          ],
+          "where": "\"nota\".\"status\" = 'aberta'",
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "nota_tipo_valido": {
+          "name": "nota_tipo_valido",
+          "value": "\"nota\".\"tipo\" IN ('resumo','duvida','ideia','anotacao')"
+        },
+        "nota_status_valido": {
+          "name": "nota_status_valido",
+          "value": "\"nota\".\"status\" IN ('aberta','resolvida','arquivada')"
+        },
+        "nota_resolvida_tem_data": {
+          "name": "nota_resolvida_tem_data",
+          "value": "\"nota\".\"status\" <> 'resolvida' OR \"nota\".\"resolvida_em\" IS NOT NULL"
+        }
+      }
+    },
+    "oferta": {
+      "name": "oferta",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "disciplina_id": {
+          "name": "disciplina_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "semestre_id": {
+          "name": "semestre_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "turma": {
+          "name": "turma",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "professor": {
+          "name": "professor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "situacao": {
+          "name": "situacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'cursando'"
+        },
+        "cor": {
+          "name": "cor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "oferta_disciplina_semestre": {
+          "name": "oferta_disciplina_semestre",
+          "columns": [
+            "disciplina_id",
+            "semestre_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "oferta_disciplina_id_disciplina_id_fk": {
+          "name": "oferta_disciplina_id_disciplina_id_fk",
+          "tableFrom": "oferta",
+          "columnsFrom": [
+            "disciplina_id"
+          ],
+          "tableTo": "disciplina",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "oferta_semestre_id_semestre_id_fk": {
+          "name": "oferta_semestre_id_semestre_id_fk",
+          "tableFrom": "oferta",
+          "columnsFrom": [
+            "semestre_id"
+          ],
+          "tableTo": "semestre",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "oferta_situacao_valida": {
+          "name": "oferta_situacao_valida",
+          "value": "\"oferta\".\"situacao\" IN ('cursando','aprovado','reprovado','trancado')"
+        }
+      }
+    },
+    "projeto": {
+      "name": "projeto",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "descricao_md": {
+          "name": "descricao_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'ideia'"
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "projeto_nome_unique": {
+          "name": "projeto_nome_unique",
+          "columns": [
+            "nome"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "projeto_estado_valido": {
+          "name": "projeto_estado_valido",
+          "value": "\"projeto\".\"estado\" IN ('ideia','ativo','pausado','concluido','arquivado')"
+        }
+      }
+    },
+    "recurso": {
+      "name": "recurso",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "caminho_local": {
+          "name": "caminho_local",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "disciplina_id": {
+          "name": "disciplina_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "aula_id": {
+          "name": "aula_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "recurso_disciplina_id_disciplina_id_fk": {
+          "name": "recurso_disciplina_id_disciplina_id_fk",
+          "tableFrom": "recurso",
+          "columnsFrom": [
+            "disciplina_id"
+          ],
+          "tableTo": "disciplina",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        },
+        "recurso_aula_id_aula_id_fk": {
+          "name": "recurso_aula_id_aula_id_fk",
+          "tableFrom": "recurso",
+          "columnsFrom": [
+            "aula_id"
+          ],
+          "tableTo": "aula",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "recurso_tipo_valido": {
+          "name": "recurso_tipo_valido",
+          "value": "\"recurso\".\"tipo\" IN ('slide','pdf','video','artigo','codigo','link','outro')"
+        },
+        "recurso_tem_endereco": {
+          "name": "recurso_tem_endereco",
+          "value": "\"recurso\".\"url\" IS NOT NULL OR \"recurso\".\"caminho_local\" IS NOT NULL"
+        }
+      }
+    },
+    "semestre": {
+      "name": "semestre",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "rotulo": {
+          "name": "rotulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "periodo": {
+          "name": "periodo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "inicio": {
+          "name": "inicio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "fim": {
+          "name": "fim",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data_adesao": {
+          "name": "data_adesao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "semestre_rotulo_unique": {
+          "name": "semestre_rotulo_unique",
+          "columns": [
+            "rotulo"
+          ],
+          "isUnique": true
+        },
+        "semestre_um_ativo": {
+          "name": "semestre_um_ativo",
+          "columns": [
+            "ativo"
+          ],
+          "where": "\"semestre\".\"ativo\" = 1",
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "semestre_ativo_bool": {
+          "name": "semestre_ativo_bool",
+          "value": "\"semestre\".\"ativo\" IN (0,1)"
+        },
+        "semestre_periodo_valido": {
+          "name": "semestre_periodo_valido",
+          "value": "\"semestre\".\"fim\" > \"semestre\".\"inicio\""
+        }
+      }
+    },
+    "tarefa": {
+      "name": "tarefa",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "descricao_md": {
+          "name": "descricao_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "prazo": {
+          "name": "prazo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'nao_iniciada'"
+        },
+        "concluida_em": {
+          "name": "concluida_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "tarefa_prazo_idx": {
+          "name": "tarefa_prazo_idx",
+          "columns": [
+            "prazo"
+          ],
+          "where": "\"tarefa\".\"status\" <> 'concluida'",
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "tarefa_oferta_id_oferta_id_fk": {
+          "name": "tarefa_oferta_id_oferta_id_fk",
+          "tableFrom": "tarefa",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "tableTo": "oferta",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "set null"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "tarefa_status_valido": {
+          "name": "tarefa_status_valido",
+          "value": "\"tarefa\".\"status\" IN ('nao_iniciada','em_andamento','concluida')"
+        }
+      }
+    },
+    "vinculo": {
+      "name": "vinculo",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "origem_tipo": {
+          "name": "origem_tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "origem_id": {
+          "name": "origem_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "destino_tipo": {
+          "name": "destino_tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "destino_id": {
+          "name": "destino_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "rotulo": {
+          "name": "rotulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'relaciona_se_com'"
+        },
+        "fonte": {
+          "name": "fonte",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'manual'"
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(datetime('now'))"
+        }
+      },
+      "indexes": {
+        "vinculo_unico": {
+          "name": "vinculo_unico",
+          "columns": [
+            "origem_tipo",
+            "origem_id",
+            "destino_tipo",
+            "destino_id",
+            "rotulo"
+          ],
+          "isUnique": true
+        },
+        "vinculo_origem_idx": {
+          "name": "vinculo_origem_idx",
+          "columns": [
+            "origem_tipo",
+            "origem_id"
+          ],
+          "isUnique": false
+        },
+        "vinculo_destino_idx": {
+          "name": "vinculo_destino_idx",
+          "columns": [
+            "destino_tipo",
+            "destino_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "vinculo_origem_tipo_valido": {
+          "name": "vinculo_origem_tipo_valido",
+          "value": "\"vinculo\".\"origem_tipo\" IN ('aula','neuronio','nota','tarefa','projeto','recurso','disciplina','oferta','evento')"
+        },
+        "vinculo_destino_tipo_valido": {
+          "name": "vinculo_destino_tipo_valido",
+          "value": "\"vinculo\".\"destino_tipo\" IN ('aula','neuronio','nota','tarefa','projeto','recurso','disciplina','oferta','evento')"
+        },
+        "vinculo_rotulo_valido": {
+          "name": "vinculo_rotulo_valido",
+          "value": "\"vinculo\".\"rotulo\" IN ('relaciona_se_com','pre_requisito_de','parte_de','contrasta_com')"
+        },
+        "vinculo_fonte_valida": {
+          "name": "vinculo_fonte_valida",
+          "value": "\"vinculo\".\"fonte\" IN ('manual','sugerido','importado')"
+        },
+        "vinculo_sem_laco": {
+          "name": "vinculo_sem_laco",
+          "value": "NOT (\"vinculo\".\"origem_tipo\" = \"vinculo\".\"destino_tipo\" AND \"vinculo\".\"origem_id\" = \"vinculo\".\"destino_id\")"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  },
+  "internal": {
+    "indexes": {
+      "aula_data_idx": {
+        "columns": {
+          "\"data\" DESC": {
+            "isExpression": true
+          }
+        }
+      },
+      "definicao_versao_idx": {
+        "columns": {
+          "\"criada_em\" DESC": {
+            "isExpression": true
+          }
+        }
+      }
+    }
+  }
+}
