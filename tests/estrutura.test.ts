@@ -31,10 +31,10 @@ function nomesDe(tipo: string): string[] {
 }
 
 describe('tabelas', () => {
-  it('cria as 14 tabelas do dominio', () => {
+  it('cria as 15 tabelas do dominio', () => {
     const tabelas = nomesDe('table').filter((n) => !n.startsWith('busca'));
     expect(tabelas).toEqual([...TABELAS_ESPERADAS]);
-    expect(tabelas).toHaveLength(14);
+    expect(tabelas).toHaveLength(15);
   });
 
   it('nao deixa tabela do dominio sem chave primaria', () => {

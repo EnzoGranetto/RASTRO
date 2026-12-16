@@ -14,13 +14,14 @@ export function bancoLimpo(): Conexao {
   return criarConexaoDeTeste();
 }
 
-/** Nomes das 14 tabelas do dominio (fora as internas do Drizzle e do FTS5). */
+/** Nomes das 15 tabelas do dominio (fora as internas do Drizzle e do FTS5). */
 export const TABELAS_ESPERADAS = [
   'aula',
   'definicao_versao',
   'disciplina',
   'evento',
   'horario',
+  'mensagem',
   'neuronio',
   'neuronio_alias',
   'nota',

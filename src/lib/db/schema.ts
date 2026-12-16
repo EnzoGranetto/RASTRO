@@ -362,3 +362,34 @@ export const vinculo = sqliteTable(
     index('vinculo_destino_idx').on(t.destinoTipo, t.destinoId),
   ],
 );
+
+// =============================================================================
+// MENSAGEM — entrada crua do bot (docs/especificacao-bot.md)
+// =============================================================================
+
+/**
+ * O texto exatamente como chegou, antes de qualquer interpretacao.
+ *
+ * Regra R2 da especificacao do bot: o original e guardado inteiro e intacto,
+ * porque a interpretacao pode errar. Os eventos, tarefas e neuronios que vierem
+ * a ser extraidos daqui sao derivados; esta linha e a evidencia.
+ */
+export const mensagem = sqliteTable(
+  'mensagem',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    origem: text('origem'),
+    origemMensagemId: text('origem_mensagem_id'), // message_id do Telegram
+    texto: text('texto').notNull(),
+    recebidaEm: text('recebida_em').notNull(), // ISO-8601
+    processadaEm: text('processada_em'),
+    estado: text('estado').default('crua'),
+  },
+  (t) => [
+    check('mensagem_origem_valida', sql`${t.origem} IN ('telegram')`),
+    check(
+      'mensagem_estado_valido',
+      sql`${t.estado} IN ('crua','interpretada','ignorada')`,
+    ),
+  ],
+);
